@@ -1,0 +1,9 @@
+{
+  "name": "cadillac-ct6-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple web app for generating Cadillac CT6 images with a ComfyUI workflow",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

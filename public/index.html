@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>凯迪拉克 CT6 生成器</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Cadillac CT6 Visual Studio</p>
+        <h1>输入中文场景描述，系统自动翻译并生成凯迪拉克 CT6 图片</h1>
+        <p class="intro">
+          系统会先把你的中文提示词翻译成英文，再自动在前面加入 LoRA 触发词 <strong>kdlk</strong>，最后发送给
+          ComfyUI 生成图像。
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>生成面板</h2>
+          <span id="configBadge" class="badge">正在检查配置</span>
+        </div>
+
+        <form id="generateForm" class="form">
+          <label for="promptInput">提示词</label>
+          <textarea
+            id="promptInput"
+            name="prompt"
+            rows="5"
+            placeholder="例如：一辆白色豪华轿车，45度角面对镜头，在戈壁滩上，后方有山和河流，电影感，高清细节"
+            required
+          ></textarea>
+
+          <label for="resolutionSelect">生成档位</label>
+          <select id="resolutionSelect" name="resolution">
+            <option value="fast">快速 - 768 x 512 / 12 steps</option>
+            <option value="balanced" selected>均衡 - 1024 x 682 / 16 steps</option>
+            <option value="quality">高质量 - 1536 x 1024 / 20 steps</option>
+          </select>
+
+          <button id="submitButton" type="submit">开始生成</button>
+        </form>
+
+        <div class="tips">
+          <p>每个档位会同时控制分辨率和采样步数。默认使用均衡档，想更快可以选快速，想要更多细节可以选高质量。</p>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-header">
+          <h2>生成结果</h2>
+        </div>
+
+        <div id="statusBox" class="status-box">等待输入提示词。</div>
+        <div id="promptMeta" class="status-box hidden"></div>
+        <div id="timingMeta" class="status-box hidden"></div>
+        <div id="imageWrap" class="image-wrap hidden">
+          <img id="resultImage" alt="生成结果" />
+          <a id="resultLink" target="_blank" rel="noreferrer">在新标签页打开图片</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

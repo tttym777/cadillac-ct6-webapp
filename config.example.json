@@ -1,0 +1,18 @@
+{
+  "comfyBaseUrl": "https://your-comfyui-public-url",
+  "clientId": "cadillac-ct6-webapp",
+  "promptNodeId": "45",
+  "latentNodeId": "27",
+  "samplerNodeId": "31",
+  "defaultPromptPrefix": "kdlk",
+  "translationBaseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+  "translationModel": "ep-your-volcengine-endpoint-id",
+  "translationApiKey": "",
+  "translationAppName": "Cadillac CT6 Web App",
+  "translationAppUrl": "http://localhost:3000",
+  "defaultNegativePrompt": "",
+  "defaultResolution": "balanced",
+  "pollIntervalMs": 1000,
+  "host": "0.0.0.0",
+  "port": 3000
+}
